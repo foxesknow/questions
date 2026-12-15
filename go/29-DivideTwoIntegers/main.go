@@ -25,7 +25,7 @@ func divide(dividend int, divisor int) int {
 		return MinInt
 	}
 
-	resultSign := sign(dividend) * sign(divisor)
+	isPositive := sign(dividend) == sign(divisor)
 	dd := int64(math.Abs((float64(dividend))))
 	dv := int64(math.Abs((float64(divisor))))
 
@@ -44,7 +44,9 @@ func divide(dividend int, divisor int) int {
 		dd -= multiplier
 	}
 
-	result *= int64(resultSign)
+	if !isPositive {
+		result = -result
+	}
 
 	return int(result)
 }
